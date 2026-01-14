@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Daily Study & Screen Time Tracker</title>
+<style>
+body{font-family:Arial;background:#f4f6fa;margin:0;padding:15px}
+h1{text-align:center}
+.card{background:#fff;padding:15px;border-radius:10px;margin-bottom:15px}
+input,button{width:100%;padding:10px;margin-top:8px}
+button{background:#4CAF50;color:white;border:none;border-radius:5px}
+table{width:100%;margin-top:10px}
+td{padding:6px}
+</style>
+</head>
+<body>
+
+<h1>📘 Daily Tracker</h1>
+
+<div class="card">
+<h3>📱 Screen Time (Hours)</h3>
+<input type="number" id="screen" placeholder="e.g. 4">
+<button onclick="saveScreen()">Save</button>
+<p id="screenOut"></p>
+</div>
+
+<div class="card">
+<h3>📚 Study Hours</h3>
+<input type="text" id="subject" placeholder="Subject name">
+<input type="number" id="hours" placeholder="Hours studied">
+<button onclick="saveStudy()">Add</button>
+<table id="studyTable"></table>
+</div>
+
+<div class="card">
+<h3>🔥 Daily Streak</h3>
+<p id="streak"></p>
+</div>
+
+<script>
+let screenData = localStorage.getItem("screen") || "";
+let studies = JSON.parse(localStorage.getItem("studies") || "[]");
+let streak = localStorage.getItem("streak") || 0;
+
+document.getElementById("screenOut").innerText =
+screenData ? "Today's screen time: " + screenData + " hrs" : "";
+
+function saveScreen(){
+ let v=document.getElementById("screen").value;
+ localStorage.setItem("screen",v);
+ document.getElementById("screenOut").innerText="Saved: "+v+" hrs";
+}
+
+function saveStudy(){
+ let s=document.getElementById("subject").value;
+ let h=document.getElementById("hours").value;
+ studies.push({s,h});
+ localStorage.setItem("studies",JSON.stringify(studies));
+ render();
+}
+
+function render(){
+ let t=document.getElementById("studyTable");
+ t.innerHTML="";
+ studies.forEach(x=>{
+ t.innerHTML+=`<tr><td>${x.s}</td><td>${x.h} hrs</td></tr>`;
+ });
+}
+
+render();
+document.getElementById("streak").innerText="🔥 Current Streak: "+streak+" days";
+</script>
+
+</body>
+</html>
